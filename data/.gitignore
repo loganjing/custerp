@@ -1,0 +1,5 @@
+# 忽略所有项目数据
+projects/*/
+
+# 但保留目录结构
+!projects/.gitkeep

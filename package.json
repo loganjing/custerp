@@ -1,0 +1,22 @@
+{
+  "name": "custerp",
+  "version": "0.1.0",
+  "description": "ERP 项目管理图谱系统 — 基于知识图谱的项目全生命周期管理",
+  "scripts": {
+    "setup": "npm install && cd frontend && npm install",
+    "setup:backend": "cd backend && uv sync",
+    "setup:all": "npm run setup && npm run setup:backend",
+    "start": "concurrently --kill-others -n \"backend,frontend\" -c \"green,cyan\" \"npm run backend\" \"npm run frontend\"",
+    "dev": "concurrently --kill-others -n \"backend,frontend\" -c \"green,cyan\" \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && (test -f .venv/bin/python && .venv/bin/python run.py || python run.py)",
+    "frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
